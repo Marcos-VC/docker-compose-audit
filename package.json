@@ -1,0 +1,88 @@
+{
+  "name": "docker-compose-quick-audit",
+  "displayName": "Docker Compose Quick-Audit",
+  "description": "Fast, zero-dependency security and best-practice linter for Docker Compose files (docker-compose.yml / compose.yaml) with Quick Fixes.",
+  "version": "1.0.0",
+  "publisher": "MarcosVC",
+  "license": "MIT",
+  "keywords": [
+    "docker",
+    "docker-compose",
+    "compose",
+    "yaml",
+    "linter",
+    "security",
+    "audit",
+    "devops"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "activationEvents": [
+    "workspaceContains:**/docker-compose*.yml",
+    "workspaceContains:**/docker-compose*.yaml",
+    "workspaceContains:**/compose*.yml",
+    "workspaceContains:**/compose*.yaml",
+    "onLanguage:yaml"
+  ],
+  "main": "./out/src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "docker-compose-quick-audit.showSummary",
+        "title": "Docker Compose Audit: Show Summary"
+      }
+    ],
+    "configuration": {
+      "title": "Docker Compose Quick-Audit",
+      "properties": {
+        "dockerComposeQuickAudit.rules.DC001": {
+          "type": "boolean",
+          "default": true,
+          "description": "DC001 (Warning): Detect unpinned :latest or untagged Docker images."
+        },
+        "dockerComposeQuickAudit.rules.DC002": {
+          "type": "boolean",
+          "default": true,
+          "description": "DC002 (Info): Warn when a service does not define a restart policy."
+        },
+        "dockerComposeQuickAudit.rules.DC003": {
+          "type": "boolean",
+          "default": true,
+          "description": "DC003 (Warning): Detect hardcoded secrets in environment variables."
+        },
+        "dockerComposeQuickAudit.rules.DC004": {
+          "type": "boolean",
+          "default": true,
+          "description": "DC004 (Warning): Detect database ports bound to all interfaces instead of 127.0.0.1."
+        },
+        "dockerComposeQuickAudit.rules.DC005": {
+          "type": "boolean",
+          "default": true,
+          "description": "DC005 (Error): Flag services running with privileged: true."
+        },
+        "dockerComposeQuickAudit.rules.DC006": {
+          "type": "boolean",
+          "default": true,
+          "description": "DC006 (Info): Warn when a service does not declare a healthcheck."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test out/test/*.test.js",
+    "package": "npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.7.0"
+  }
+}
